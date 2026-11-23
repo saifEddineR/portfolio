@@ -1,0 +1,4 @@
+# Cloudflare Pages response headers (ignored by other hosts).
+# Files under /_next/static have content hashes in their names, so they can be cached forever.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable

@@ -1,0 +1,279 @@
+@import "tailwindcss";
+
+/* Dark mode follows the `dark` class that next-themes sets on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Design tokens: see DESIGN.md */
+:root {
+  --bg: #f6f7f7;
+  --surface: #ffffff;
+  --ink: #15191d;
+  --muted: #56606a;
+  --line: #dde1e4;
+  --field: #868f98;
+  --accent: #1b5ca8;
+  --accent-strong: #164d8e;
+  --on-accent: #ffffff;
+
+  --gutter: 1.25rem;
+  --header-h: 4rem;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0e141b;
+  --surface: #151c24;
+  --ink: #e6e9ec;
+  --muted: #9aa4ae;
+  --line: #26303a;
+  --field: #6b7682;
+  --accent: #7db0f2;
+  --accent-strong: #a6c9f6;
+  --on-accent: #0a1424;
+  color-scheme: dark;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --gutter: 2rem;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-field: var(--field);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-on-accent: var(--on-accent);
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Page container: 1100px of content plus the side gutters. */
+@utility page-x {
+  width: 100%;
+  max-width: calc(1100px + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--on-accent);
+  }
+
+  a,
+  button,
+  input,
+  textarea,
+  label {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: color-mix(in oklab, var(--accent) 18%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .wide {
+    font-variation-settings: "wdth" 112;
+  }
+
+  .hero-name {
+    font-variation-settings: "wdth" 118;
+    font-weight: 720;
+    font-size: clamp(3rem, 8.5vw, 6.75rem);
+    line-height: 0.95;
+    letter-spacing: -0.025em;
+    overflow-wrap: break-word;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding-inline: 1.125rem;
+    border: 1px solid transparent;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    font-weight: 550;
+    line-height: 1;
+    white-space: nowrap;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .btn-primary {
+    background-color: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--accent-strong);
+  }
+
+  .btn-secondary {
+    border-color: var(--field);
+    color: var(--ink);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--ink);
+  }
+
+  .icon-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.5rem;
+    color: var(--muted);
+    transition:
+      color 150ms ease,
+      background-color 150ms ease;
+  }
+
+  .icon-btn:hover {
+    color: var(--ink);
+    background-color: color-mix(in oklab, var(--ink) 7%, transparent);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3125rem 0.625rem;
+    border: 1px solid var(--line);
+    border-radius: 0.375rem;
+    background-color: var(--surface);
+    font-size: 0.875rem;
+    line-height: 1.3;
+  }
+
+  .link {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--field);
+    text-underline-offset: 0.25em;
+    transition:
+      color 150ms ease,
+      text-decoration-color 150ms ease;
+  }
+
+  .link:hover {
+    color: var(--accent);
+    text-decoration-color: currentColor;
+  }
+
+  .field {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.625rem 0.75rem;
+    border: 1px solid var(--field);
+    border-radius: 0.5rem;
+    background-color: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    line-height: 1.5;
+    transition: border-color 150ms ease;
+  }
+
+  .field:hover {
+    border-color: var(--ink);
+  }
+
+  .field:focus-visible {
+    outline-offset: 1px;
+    border-color: var(--accent);
+  }
+
+  /* Placeholder for content not filled in yet (see data/site.ts). */
+  .todo {
+    padding: 0.0625rem 0.375rem;
+    border: 1px dashed var(--field);
+    border-radius: 0.25rem;
+    color: var(--muted);
+    font-size: 0.9em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  /* Inside a chip, the chip's own border is enough. */
+  .chip:has(> .todo) {
+    border-style: dashed;
+    border-color: var(--field);
+    color: var(--muted);
+  }
+
+  .chip > .todo {
+    padding: 0;
+    border: 0;
+    font-size: inherit;
+  }
+}
+
+/* Hero: one load sequence. The name (LCP) doesn't animate. */
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-step {
+    animation: enter 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(80ms + var(--step, 0) * 60ms);
+  }
+}
+
+/* Scroll reveals are skipped entirely for reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
