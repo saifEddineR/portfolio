@@ -1,9 +1,11 @@
-import { ArrowUpRight, ImageIcon } from "lucide-react";
+import { ArrowUpRight, ImageIcon, LockKeyhole } from "lucide-react";
 import Image from "next/image";
 import { site, type Project } from "@/data/site";
 import { GitHubIcon } from "./brand-icons";
 import { SmartLink, Text } from "./content";
+import { ProjectVideo } from "./project-video";
 import { Section } from "./section";
+import { TechIcon } from "./tech-icon";
 
 export function Projects() {
   return (
@@ -19,20 +21,16 @@ export function Projects() {
 
 function ProjectCard({ project, id }: { project: Project; id: string }) {
   return (
-    <article aria-labelledby={id} className="group flex flex-col">
-      <div className="relative aspect-[16/10] overflow-hidden rounded-[10px] border border-line bg-surface">
-        {project.image ? (
-          <Image
-            src={project.image.src}
-            alt={project.image.alt}
-            fill
-            sizes="(min-width: 1024px) 400px, (min-width: 768px) 45vw, 100vw"
-            className="object-cover object-top transition-transform duration-300 ease-out motion-safe:group-hover:scale-[1.02]"
-          />
+    <article aria-labelledby={id} data-reveal className="group flex flex-col">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-[10px] border border-line bg-surface transition-colors duration-300 group-hover:border-field">
+        {project.video ? (
+          <ProjectVideo src={project.video} title={project.title}>
+            <ProjectStill project={project} />
+          </ProjectVideo>
         ) : (
-          <div className="flex h-full flex-col items-center justify-center gap-2 text-muted">
-            <ImageIcon className="size-6" aria-hidden="true" />
-            <span className="todo">TODO: screenshot</span>
+          // 12% taller than the frame so the scroll parallax never shows an edge.
+          <div data-parallax className="absolute inset-x-0 -inset-y-[6%]">
+            <ProjectStill project={project} />
           </div>
         )}
       </div>
@@ -59,22 +57,56 @@ function ProjectCard({ project, id }: { project: Project; id: string }) {
         <ul aria-label="Tech used" className="mt-4 flex flex-wrap gap-2" translate="no">
           {project.tags.map((tag) => (
             <li key={tag} className="chip">
+              <TechIcon name={tag} />
               <Text>{tag}</Text>
             </li>
           ))}
         </ul>
       ) : null}
 
-      <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 font-medium">
-        <SmartLink href={project.liveUrl} todoLabel="live demo URL" className="link inline-flex items-center gap-1" external>
-          Live demo
-          <ArrowUpRight className="size-4" aria-hidden="true" />
-        </SmartLink>
-        <SmartLink href={project.repoUrl} todoLabel="GitHub repo URL" className="link inline-flex items-center gap-1.5" external>
-          <GitHubIcon className="size-4" />
-          GitHub
-        </SmartLink>
-      </div>
+      {(project.liveUrl || project.repoUrl || project.privateNote) && (
+        <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 font-medium">
+          {project.liveUrl && (
+            <SmartLink href={project.liveUrl} todoLabel="live demo URL" className="link inline-flex items-center gap-1" external>
+              Live demo
+              <ArrowUpRight className="size-4" aria-hidden="true" />
+            </SmartLink>
+          )}
+          {project.repoUrl && (
+            <SmartLink href={project.repoUrl} todoLabel="GitHub repo URL" className="link inline-flex items-center gap-1.5" external>
+              <GitHubIcon className="size-4" />
+              GitHub
+            </SmartLink>
+          )}
+          {project.privateNote && (
+            <p className="inline-flex items-center gap-1.5 font-normal text-muted">
+              <LockKeyhole className="size-4 shrink-0" aria-hidden="true" />
+              <Text>{project.privateNote}</Text>
+            </p>
+          )}
+        </div>
+      )}
     </article>
+  );
+}
+
+/** The screenshot, or a placeholder until there is one. With a clip, it's the still frame under it. */
+function ProjectStill({ project }: { project: Project }) {
+  if (project.image) {
+    return (
+      <Image
+        src={project.image.src}
+        alt={project.image.alt}
+        fill
+        sizes="(min-width: 1024px) 400px, (min-width: 768px) 45vw, 100vw"
+        className="object-cover object-top transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.03]"
+      />
+    );
+  }
+  return (
+    <div className="project-placeholder flex h-full flex-col items-center justify-center gap-2 text-muted">
+      <ImageIcon className="size-6" aria-hidden="true" />
+      <span className="todo">{project.video ? "TODO: still frame for the clip" : "TODO: screenshot"}</span>
+    </div>
   );
 }

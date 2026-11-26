@@ -7,7 +7,7 @@ export function About() {
     <Section id="about" title="About">
       <div className="max-w-[62ch] space-y-5 text-lg/relaxed">
         {site.about.map((paragraph) => (
-          <p key={paragraph}>
+          <p key={paragraph} data-reveal>
             <Text>{paragraph}</Text>
           </p>
         ))}

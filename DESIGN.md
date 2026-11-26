@@ -9,6 +9,8 @@ The look takes its cues from two places in the subject's world:
 
 **The one bold move** is the name, set large in Archivo at an expanded width. Everything else stays quiet.
 
+**At-a-glance expertise.** The hero shows the main stack as labelled tech logos in their brand colors, so a recruiter recognises the profile before reading a word. The same logos mark every skill chip.
+
 ## Palette
 
 One accent color. Everything else is neutral gray with a slight cool tint.
@@ -84,17 +86,29 @@ Rules: sentence case everywhere. No all-caps labels, no eyebrow text above headi
 
 ## Motion rules
 
-- **Hero.** One load sequence in CSS: role, then statement, then actions, then facts, staggered 60ms apart. Each step takes 500ms with `cubic-bezier(.22, 1, .36, 1)`. The name doesn't animate, because it's the LCP element.
-- **Sections.** Content fades in and rises 12px once, as it enters the viewport. 450ms, same curve. Never replays.
-- **Hover.** Color and underline changes take 150ms. A project screenshot scales to 1.02 over 300ms.
-- **Allowed properties.** Only opacity and transform. Nothing loops, autoplays or moves on its own after load. No particles, parallax or loading screen.
-- **Reduced motion.** With `prefers-reduced-motion: reduce`, all motion is off and content shows immediately. The same happens without JavaScript.
+Motion level is **balanced**: the page should feel alive, but content is always readable at once.
+
+- **Name.** Each letter rises out of a mask, 32ms apart, over 900ms with `cubic-bezier(.22, 1, .36, 1)`. This is pure CSS, so it plays at first paint.
+- **Hero copy.** Role, statement, the main-stack logos (one after another), the CV action and the facts follow, starting at 380ms (700ms each, same curve). The copy drifts up slightly as the hero scrolls away.
+- **Section titles.** Each line rises out of a mask (GSAP SplitText) when the title is 12% from the bottom of the viewport. Plays once.
+- **Content.** Blocks fade up 28px in small staggered groups (ScrollTrigger.batch), 800ms. Plays once.
+- **Scroll-linked.** Project screenshots drift ±5% inside their frames. The experience timeline draws down in accent blue as you read it.
+- **Project clips.** Muted loops that play only while at least half on screen and pause when scrolled away. The visitor's pause or play choice sticks. With reduced motion or Save-Data they never start by themselves.
+- **Pointer.** The Download CV button, social icons and the contact email lean toward the cursor (magnetic, fine pointers only).
+- **Hover.** Color and underline changes take 150ms. A project screenshot scales to 1.03 over 500ms, and its frame border darkens.
+- **Allowed properties.** Only opacity and transform. No particles, custom cursor, scroll-jacking or loading screen.
+- **Reduced motion.** With `prefers-reduced-motion: reduce`, every animation is off and content shows immediately.
+- **No JavaScript.** Nothing is hidden waiting for JS. The name and hero copy still play their CSS entrance.
 
 ## Components
 
-- **Buttons.** 44px tall with 8px radius. *Download CV* is the only filled (accent) button. The others are outlined with the `field` border.
-- **Chips.** 1px `line` border, 6px radius, 14px text, `surface` fill. They aren't interactive, so they have no hover state.
+- **Buttons.** 44px tall with 8px radius. *Download CV* is the only button in the hero (the navbar covers navigation); it's filled with the accent.
+- **Chips.** 1px `line` border, 6px radius, 14px text, `surface` fill, with a 16px tech logo. They aren't interactive, so they have no hover state.
+- **Main-stack pills (hero).** Like chips but a step up: 8px radius, 15px medium text, 18px logo.
+- **Tech logos.** From simple-icons, in brand colors. Near-black logos (Next.js, Express, Vercel) switch to the ink color so they show in dark mode; very light ones (JavaScript, React, Linux) are darkened slightly on the light page. Concepts without a brand (REST APIs, Authentication) and Heroku use muted line icons.
 - **Screenshot frame.** 1px `line` border, 10px radius, 16:10 ratio. No shadow.
+- **Project clip.** An optional short silent MP4 in the same frame, over its screenshot (the still frame). It fades in once it starts playing. A 44px pause/play button sits 12px from the frame's bottom-right corner: solid `surface` fill, 1px `line` border, `ink` icon, and a `field` border on hover.
+- **Private note.** For work with no public link. A lock icon and muted body text (for example "Private company project, no public demo") sit where the project links would be.
 - **Focus.** A 2px accent outline with a 3px offset on every interactive element.
 
 ## Defaults rejected after review
@@ -104,4 +118,5 @@ Rules: sentence case everywhere. No all-caps labels, no eyebrow text above headi
 - **Warm cream background with a clay accent.** Replaced with a cool whitewash and the Tunisian blue tied to the location.
 - **Identical boxed cards with soft shadows.** Projects are open compositions instead: a framed screenshot plus text, with no card box.
 - **Frosted-glass sticky header.** Replaced with a solid background and a hairline border.
+- **3D hero, particle fields, custom cursors.** A three.js sea was tried and removed: it didn't earn its place. Expertise logos make the hero informative instead of decorative.
 - **Template chrome.** No all-caps eyebrows, no "A · B · C" meta strings, and no arrows appended to button text.

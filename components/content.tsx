@@ -14,10 +14,12 @@ type SmartLinkProps = {
   todoLabel: string;
   external?: boolean;
   ariaLabel?: string;
+  /** Leans toward the cursor (see MotionRoot). */
+  magnetic?: boolean;
 };
 
 /** A link that renders as a TODO placeholder until its URL is filled in. */
-export function SmartLink({ href, children, className, todoLabel, external, ariaLabel }: SmartLinkProps) {
+export function SmartLink({ href, children, className, todoLabel, external, ariaLabel, magnetic }: SmartLinkProps) {
   if (isTodo(href)) {
     return <span className="todo">TODO: {todoLabel}</span>;
   }
@@ -30,6 +32,7 @@ export function SmartLink({ href, children, className, todoLabel, external, aria
       className={className}
       // An aria-label replaces the link's text, so it has to carry the new-tab hint itself.
       aria-label={ariaLabel && (external ? ariaLabel + newTab : ariaLabel)}
+      data-magnetic={magnetic || undefined}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
     >
       {children}

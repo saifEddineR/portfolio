@@ -53,9 +53,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={archivo.variable} suppressHydrationWarning>
       <body>
         <Providers>{children}</Providers>
-        <noscript>
-          <style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style>
-        </noscript>
       </body>
     </html>
   );

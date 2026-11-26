@@ -21,7 +21,7 @@ export function renderSocialImage() {
       >
         <div style={{ width: 96, height: 10, background: "#1b5ca8" }} />
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 104, fontWeight: 700, letterSpacing: -3, lineHeight: 1 }}>{site.name}</div>
+          <div style={{ fontSize: 84, fontWeight: 700, letterSpacing: -2, lineHeight: 1.05 }}>{site.name}</div>
           <div style={{ fontSize: 44, marginTop: 24 }}>{site.role}</div>
         </div>
         <div style={{ fontSize: 30, color: "#56606a" }}>

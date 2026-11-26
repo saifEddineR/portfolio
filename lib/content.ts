@@ -5,22 +5,16 @@ export function isTodo(value: string | undefined | null): boolean {
   return !value || value.trimStart().startsWith("TODO");
 }
 
+/** First and last initials: "Saif Eddine Romdhane" → "SR". */
 export function initials(name: string): string {
-  return name
-    .split(/\s+/)
-    .filter(Boolean)
-    .map((part) => part[0]?.toUpperCase())
-    .slice(0, 2)
-    .join("");
+  const parts = name.split(/\s+/).filter(Boolean);
+  const letters = parts.length > 1 ? [parts[0], parts[parts.length - 1]] : parts;
+  return letters.map((part) => part[0]?.toUpperCase()).join("");
 }
 
 export const pageTitle = `${site.name} – ${site.role}`;
 
 export const socialImageAlt = `${site.name}, ${site.role}`;
-
-export const formEndpoint = isTodo(site.contact.formspreeId)
-  ? null
-  : `https://formspree.io/f/${site.contact.formspreeId}`;
 
 /** schema.org Person, rendered as JSON-LD on the home page. */
 export function personJsonLd() {
@@ -40,6 +34,7 @@ export function personJsonLd() {
       addressCountry: site.location.countryCode,
     },
     ...(isTodo(site.links.email) ? {} : { email: `mailto:${site.links.email}` }),
+    ...(site.links.phone ? { telephone: site.links.phone } : {}),
     ...(sameAs.length ? { sameAs } : {}),
     ...(knowsAbout.length ? { knowsAbout } : {}),
   };

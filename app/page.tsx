@@ -1,7 +1,9 @@
 import { About } from "@/components/about";
 import { Contact } from "@/components/contact";
+import { Education } from "@/components/education";
 import { Experience } from "@/components/experience";
 import { Hero } from "@/components/hero";
+import { MotionRoot } from "@/components/motion-root";
 import { Projects } from "@/components/projects";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -18,14 +20,15 @@ export default function Home() {
         Skip to content
       </a>
       <SiteHeader />
-      <main id="main">
+      <MotionRoot>
         <Hero />
         <About />
         <Skills />
         <Projects />
         <Experience />
+        <Education />
         <Contact />
-      </main>
+      </MotionRoot>
       <SiteFooter />
       <script
         type="application/ld+json"
